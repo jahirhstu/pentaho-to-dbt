@@ -27,6 +27,9 @@ event envelope. Keep scenario metadata in local manifests.
 
 ## 2. Check prerequisites on Ubuntu
 
+For a VM-ready installation procedure, see
+[Step 19.3 Ubuntu producer setup](step_19_3_ubuntu_producer_setup.md).
+
 Run from the repository root on the same Ubuntu host as Kafka:
 
 ```bash

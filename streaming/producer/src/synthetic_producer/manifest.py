@@ -37,13 +37,19 @@ def write_generation(run_dir, events, config, references, allocations, dependenc
     with events_path.open("x", encoding="utf-8", newline="\n") as handle:
         for event in events:
             line = canonical_json({
-                "topic": "pentaho.project1." + event["entity_type"] + ".v1" if event["entity_type"] != "sales" else "pentaho.project1.sales.v1",
+                "topic": "pentaho.project1." + event["entity_type"] + ".v1",
                 "key": str(event["data"][f'{event["entity_type"]}_id']),
                 "value": event,
             })
             handle.write(line + "\n")
 
     event_hash = sha256_file(events_path)
+    #purpose of the event_hash is to compute the SHA-256 hash of the events.jsonl file, 
+    # which contains the generated events. This hash serves as a unique fingerprint for the contents of the events file,
+    #  allowing for integrity verification and ensuring that the events have not been altered or corrupted.
+    #  It is included in the manifest to provide a reference for validating the events during subsequent processing or
+    #  publishing steps.
+    
     counts = {}
     distinct_ids = {}
     totals = {}

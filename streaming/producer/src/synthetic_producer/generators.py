@@ -9,7 +9,11 @@ from .contracts import format_utc_timestamp
 
 APP_NAMESPACE = uuid5(NAMESPACE_URL, "pentaho-to-dbt:synthetic-producer:v1")
 
-
+# purpose of the mutation number is to allow multiple events for the same 
+# business entity to be generated in a single scenario run. The mutation number is used to generate a unique event_id 
+# for each event, even if they are for the same business entity. This allows for testing scenarios where multiple updates
+# to the same entity occur in a short period of time, and ensures that each event can be uniquely identified and 
+# processed.
 def event_id(producer_id, scenario_id, entity_type, business_id, mutation_number):
     return str(uuid5(APP_NAMESPACE, "|".join((producer_id, scenario_id, entity_type, str(business_id), str(mutation_number)))))
 
@@ -33,7 +37,7 @@ def generate_scenario(config, references, producer_id, ranges, fixed_event_time=
     seed = int(config["seed"])
     locale = str(config["locale"])
     faker = Faker(locale)
-    faker.seed_instance(seed)
+    faker.seed_instance(seed) 
     rng = random.Random(seed)
 
     scenario_id = str(config["scenario_id"])

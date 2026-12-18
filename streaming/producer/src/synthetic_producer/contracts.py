@@ -47,7 +47,7 @@ def require_nonblank(value, name):
 def parse_utc_timestamp(value, name):
     if not isinstance(value, str):
         raise ValueError(f"{name} must be a string")
-    if not re.search(r"(?:Z|[+-]\d{2}:\d{2})$", value):
+    if not re.search(r"(?:Z|[+-]\d{2}:\d{2})$", value): 
         raise ValueError(f"{name} must include a timezone")
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:

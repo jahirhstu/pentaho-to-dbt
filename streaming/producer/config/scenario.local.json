@@ -1,0 +1,20 @@
+{
+  "scenario_id": "baseline-001",
+  "scenario_type": "baseline",
+  "producer_id": "dev-producer-01",
+  "seed": 1907,
+  "locale": "en_US",
+  "references_file": "config/references.local.json",
+  "allocation_file": "config/allocations.local.json",
+  "counts": {"customer": 2, "product": 2, "sales": 5},
+  "bounds": {
+    "customer": {"committed_watermark": "2026-07-07T08:00:00.000+00:00", "source_maximum": "2026-07-07T08:00:00.000+00:00"},
+    "product": {"committed_watermark": "2026-07-07T08:30:00.000+00:00", "source_maximum": "2026-07-07T08:30:00.000+00:00"},
+    "sales": {"committed_watermark": "2026-07-07T09:10:00.000+00:00", "source_maximum": "2026-07-07T09:10:00.000+00:00"}
+  },
+  "mutation_base": "2026-11-20T12:00:00.000000Z",
+  "produced_at": "2026-11-20T12:30:00.000000Z",
+  "mutation_date": "2026-11-20T12:30:00.000000Z",
+  "sales_date": "2026-11-20",
+  "allow_negative_fixture": false
+}

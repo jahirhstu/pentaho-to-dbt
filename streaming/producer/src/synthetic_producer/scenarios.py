@@ -19,8 +19,8 @@ def build_events(config, references, producer_id, ranges):
         raise ValueError("invalid_contract scenarios require allow_negative_fixture=true")
 
     events = generate_scenario(config, references, producer_id, ranges)
-    flattened = events["customer"] + events["product"] + events["sales"]
-
+    flattened = events["customer"] + events["product"] + events["sales"] 
+    
     if name == "sales_update" and flattened:
         sale = next(event for event in flattened if event["entity_type"] == "sales")
         timestamp = datetime.fromisoformat(sale["data"]["source_updated_at"].replace("Z", "+00:00"))

@@ -19,9 +19,8 @@ def add_publish_arguments(parser):
     parser.add_argument("--bootstrap-servers", default="localhost:9092")
     parser.add_argument("--max-events-per-second", type=float, default=10.0)
 
-
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="synthetic_producer")
+    parser = argparse.ArgumentParser(prog="synthetic_producer") 
     subparsers = parser.add_subparsers(dest="command", required=True)
     generate = subparsers.add_parser("generate")
     add_generate_arguments(generate)
@@ -37,6 +36,12 @@ def main(argv=None):
             raise ValueError("scenario producer_id differs from allocation producer_id")
         events = build_events(config, references, producer_id, ranges)
         allocations = {"producer_id": producer_id, "ranges": ranges}
+        
+        #purpose of the write_generation function is to write the generated events and related metadata 
+        # to the specified output directory. It takes the output path, events, configuration, references, allocations, 
+        # and a dictionary of dependencies as arguments. The function returns a manifest that contains information 
+        # about the generated scenario, including a unique scenario ID. 
+        # This manifest is then printed in JSON format along with the run directory and event count.
         manifest = write_generation(
             args.output,
             events,
